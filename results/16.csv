@@ -1,0 +1,29 @@
+priority,category,avg_resolution_hours
+Low,Billing,73.577029
+Low,Performance,71.958415
+Low,Technical Bug,71.824000
+Low,Account,71.156673
+Low,Integration,70.920045
+Low,Onboarding,70.696240
+Low,Feature Request,70.515944
+Medium,Billing,28.846950
+Medium,Performance,28.395897
+Medium,Account,28.028970
+Medium,Technical Bug,27.957876
+Medium,Integration,27.773359
+Medium,Onboarding,27.386523
+Medium,Feature Request,27.320274
+High,Technical Bug,13.621543
+High,Onboarding,13.326356
+High,Billing,13.108812
+High,Account,12.967181
+High,Feature Request,12.891056
+High,Integration,12.526501
+High,Performance,12.246503
+Critical,Integration,4.610000
+Critical,Billing,4.569421
+Critical,Feature Request,4.511290
+Critical,Onboarding,4.157943
+Critical,Account,4.123893
+Critical,Performance,4.052941
+Critical,Technical Bug,4.046902

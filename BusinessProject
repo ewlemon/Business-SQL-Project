@@ -1,0 +1,756 @@
+/* =========================================
+   Raw Table Creation
+========================================= */
+
+USE [business sql project];
+
+CREATE TABLE raw_customers (
+    customer_id VARCHAR(200),
+    company_name VARCHAR(200),
+    contact_name VARCHAR(200),
+    contact_email VARCHAR(200),
+    industry VARCHAR(200),
+    segment VARCHAR(200),
+    region VARCHAR(200),
+    country VARCHAR(200),
+    acquisition_channel VARCHAR(200),
+    [plan] VARCHAR(200),
+    seats VARCHAR(200),
+    mrr VARCHAR(200),
+    health_score VARCHAR(200),
+    signup_date VARCHAR(200)
+);
+
+CREATE TABLE raw_monthly_revenue (
+    revenue_id VARCHAR(200),
+    customer_id VARCHAR(200),
+    month VARCHAR(200),
+    [plan] VARCHAR(200),
+    segment VARCHAR(200),
+    region VARCHAR(200),
+    industry VARCHAR(200),
+    mrr VARCHAR(200),
+    arr VARCHAR(200),
+    seats VARCHAR(200),
+    is_churned VARCHAR(200)
+);
+
+CREATE TABLE raw_product_usage (
+    usage_id VARCHAR(200),
+    customer_id VARCHAR(200),
+    month VARCHAR(200),
+    [plan] VARCHAR(200),
+    segment VARCHAR(200),
+    region VARCHAR(200),
+    logins VARCHAR(200),
+    api_calls VARCHAR(200),
+    features_used VARCHAR(200),
+    n_features_used VARCHAR(200),
+    data_exported_gb VARCHAR(200),
+    errors VARCHAR(200),
+    error_rate_pct VARCHAR(200),
+    uptime_pct VARCHAR(200),
+    health_score VARCHAR(200)
+);
+
+CREATE TABLE raw_sales_pipeline (
+    opportunity_id VARCHAR(200),
+    company_name VARCHAR(200),
+    region VARCHAR(200),
+    industry VARCHAR(200),
+    segment VARCHAR(200),
+    [plan] VARCHAR(200),
+    estimated_mrr VARCHAR(200),
+    stage VARCHAR(200),
+    channel VARCHAR(200),
+    owner_id VARCHAR(200),
+    created_date VARCHAR(200),
+    expected_close_date VARCHAR(200),
+    days_in_pipeline VARCHAR(200),
+    loss_reason VARCHAR(200),
+    converted_customer_id VARCHAR(200)
+);
+
+CREATE TABLE raw_subscriptions (
+    subscription_id VARCHAR(200),
+    customer_id VARCHAR(200),
+    [plan] VARCHAR(200),
+    event_type VARCHAR(200),
+    mrr VARCHAR(200),
+    start_date VARCHAR(200),
+    end_date VARCHAR(200),
+    is_churned VARCHAR(200)
+);
+
+CREATE TABLE raw_support_tickets (
+    ticket_id VARCHAR(200),
+    customer_id VARCHAR(200),
+    [plan] VARCHAR(200),
+    region VARCHAR(200),
+    category VARCHAR(200),
+    priority VARCHAR(200),
+    channel VARCHAR(200),
+    status VARCHAR(200),
+    created_at VARCHAR(200),
+    resolved_at VARCHAR(200),
+    resolution_hours VARCHAR(200),
+    csat_score VARCHAR(200),
+    agent_id VARCHAR(200)
+);
+
+/* =========================================
+   Raw Data Loading into Staging Tables
+========================================= */
+
+BULK INSERT raw_customers
+FROM 'C:\Users\ewlem\Documents\GitHub\SQL Business Project\files\customers.csv'
+WITH (
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0a',
+    CODEPAGE = '65001'
+);
+
+BULK INSERT raw_monthly_revenue
+FROM 'C:\Users\ewlem\Documents\GitHub\SQL Business Project\files\monthly_revenue.csv'
+WITH (
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0a',
+    CODEPAGE = '65001'
+);
+
+BULK INSERT raw_product_usage
+FROM 'C:\Users\ewlem\Documents\GitHub\SQL Business Project\files\product_usage.csv'
+WITH (
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0a',
+    CODEPAGE = '65001'
+);
+
+BULK INSERT raw_sales_pipeline
+FROM 'C:\Users\ewlem\Documents\GitHub\SQL Business Project\files\sales_pipeline.csv'
+WITH (
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0a',
+    CODEPAGE = '65001'
+);
+
+BULK INSERT raw_subscriptions
+FROM 'C:\Users\ewlem\Documents\GitHub\SQL Business Project\files\subscriptions.csv'
+WITH (
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0a',
+    CODEPAGE = '65001'
+);
+
+BULK INSERT raw_support_tickets
+FROM 'C:\Users\ewlem\Documents\GitHub\SQL Business Project\files\support_tickets.csv'
+WITH (
+    FORMAT = 'CSV',
+    FIRSTROW = 2,
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '0x0a',
+    CODEPAGE = '65001'
+);
+
+/* =========================================
+   Check Raw Data After Loading
+========================================= */
+
+SELECT *
+FROM raw_customers;
+
+SELECT *
+FROM raw_monthly_revenue;
+
+SELECT *
+FROM raw_product_usage;
+
+SELECT *
+FROM raw_sales_pipeline;
+
+SELECT *
+FROM raw_subscriptions;
+
+SELECT *
+FROM raw_support_tickets;
+
+/* =========================================
+   Fixing Converting Issues
+========================================= */
+
+/* --- customer --- */
+
+UPDATE raw_customers
+SET customer_id = REPLACE(customer_id, 'CUST-', '');
+
+/* --- monthly_revenue --- */
+
+UPDATE raw_monthly_revenue
+SET revenue_id = REPLACE(revenue_id, 'REV-', '');
+
+UPDATE raw_monthly_revenue
+SET customer_id = REPLACE(customer_id, 'CUST-', '');
+
+/* --- product_usage --- */
+
+UPDATE raw_product_usage
+SET usage_id = REPLACE(usage_id, 'USG-', '');
+
+UPDATE raw_product_usage
+SET customer_id = REPLACE(customer_id, 'CUST-', '');
+
+/* --- sales_pipeline --- */
+
+UPDATE raw_sales_pipeline
+SET opportunity_id = REPLACE(opportunity_id, 'OPP-', '');
+
+UPDATE raw_sales_pipeline
+SET owner_id = REPLACE(owner_id, 'REP-', '');
+
+UPDATE raw_sales_pipeline
+SET converted_customer_id = REPLACE(converted_customer_id, 'CUST-', '');
+
+/* --- subscriptions --- */
+
+UPDATE raw_subscriptions
+SET subscription_id = REPLACE(subscription_id, 'SUB-', '');
+
+UPDATE raw_subscriptions
+SET customer_id = REPLACE(customer_id, 'CUST-', '');
+
+/* --- support_tickets --- */
+
+UPDATE raw_support_tickets
+SET ticket_id = REPLACE(ticket_id, 'TKT-', '');
+
+UPDATE raw_support_tickets
+SET customer_id = REPLACE(customer_id, 'CUST-', '');
+
+UPDATE raw_support_tickets
+SET agent_id = REPLACE(agent_id, 'AGT-', '');
+
+/* =========================================
+   Clean Table Creation
+========================================= */
+
+CREATE TABLE customers (
+    customer_id INT PRIMARY KEY,
+    company_name VARCHAR(200),
+    contact_name VARCHAR(100),
+    contact_email VARCHAR(150),
+    industry VARCHAR(100),
+    segment VARCHAR(50),
+    region VARCHAR(50),
+    country VARCHAR(200),
+    acquisition_channel VARCHAR(100),
+    [plan] VARCHAR(50),
+    seats INT,
+    mrr DECIMAL(10,2),
+    health_score DECIMAL(5,2),
+    signup_date DATETIME
+);
+
+CREATE TABLE monthly_revenue (
+    revenue_id INT PRIMARY KEY,
+    customer_id INT,
+    month DATETIME,
+    [plan] VARCHAR(50),
+    segment VARCHAR(50),
+    region VARCHAR(50),
+    industry VARCHAR(100),
+    mrr DECIMAL(10,2),
+    arr DECIMAL(12,2),
+    seats INT,
+    is_churned BIT
+);
+
+CREATE TABLE product_usage (
+    usage_id INT PRIMARY KEY,
+    customer_id INT,
+    month DATETIME,
+    [plan] VARCHAR(50),
+    segment VARCHAR(50),
+    region VARCHAR(50),
+    logins INT,
+    api_calls INT,
+    features_used VARCHAR(255),
+    n_features_used INT,
+    data_exported_gb DECIMAL(10,2),
+    errors INT,
+    error_rate_pct DECIMAL(5,2),
+    uptime_pct DECIMAL(5,2),
+    health_score DECIMAL(5,2)
+);
+
+CREATE TABLE sales_pipeline (
+    opportunity_id INT PRIMARY KEY,
+    company_name VARCHAR(200),
+    region VARCHAR(50),
+    industry VARCHAR(100),
+    segment VARCHAR(50),
+    [plan] VARCHAR(50),
+    estimated_mrr DECIMAL(10,2),
+    stage VARCHAR(50),
+    channel VARCHAR(100),
+    owner_id INT,
+    created_date DATETIME,
+    expected_close_date DATETIME,
+    days_in_pipeline INT,
+    loss_reason VARCHAR(255),
+    converted_customer_id INT
+);
+
+CREATE TABLE subscriptions (
+    subscription_id INT PRIMARY KEY,
+    customer_id INT,
+    [plan] VARCHAR(50),
+    event_type VARCHAR(50),
+    mrr DECIMAL(10,2),
+    start_date DATETIME,
+    end_date DATETIME,
+    is_churned BIT
+);
+
+CREATE TABLE support_tickets (
+    ticket_id INT PRIMARY KEY,
+    customer_id INT,
+    [plan] VARCHAR(50),
+    region VARCHAR(50),
+    category VARCHAR(100),
+    priority VARCHAR(50),
+    channel VARCHAR(50),
+    status VARCHAR(50),
+    created_at DATETIME,
+    resolved_at DATETIME,
+    resolution_hours DECIMAL(10,2),
+    csat_score DECIMAL(5,2),
+    agent_id INT
+);
+
+
+/* =========================================
+   Inserting Raw Data into Clean Tables with Data Type Conversions
+========================================= */
+
+INSERT INTO customers
+SELECT
+    TRY_CAST(customer_id AS INT),
+    company_name,
+    contact_name,
+    contact_email,
+    industry,
+    segment,
+    region,
+    country,
+    acquisition_channel,
+    [plan],
+    TRY_CAST(seats AS INT),
+    TRY_CAST(mrr AS DECIMAL(10,2)),
+    TRY_CAST(health_score AS DECIMAL(5,2)),
+    TRY_CAST(signup_date AS DATETIME)
+FROM raw_customers
+WHERE TRY_CAST(customer_id AS INT) IS NOT NULL;
+
+INSERT INTO monthly_revenue
+SELECT
+    TRY_CAST(revenue_id AS INT),
+    TRY_CAST(customer_id AS INT),
+    TRY_CAST(month AS DATETIME),
+    [plan],
+    segment,
+    region,
+    industry,
+    TRY_CAST(mrr AS DECIMAL(10,2)),
+    TRY_CAST(arr AS DECIMAL(12,2)),
+    TRY_CAST(seats AS INT),
+    CASE 
+        WHEN LOWER(is_churned) = 'true' THEN 1
+        WHEN LOWER(is_churned) = 'false' THEN 0
+        WHEN is_churned = '1' THEN 1
+        WHEN is_churned = '0' THEN 0
+        ELSE NULL
+    END
+FROM raw_monthly_revenue
+WHERE TRY_CAST(revenue_id AS INT) IS NOT NULL;
+
+INSERT INTO product_usage
+SELECT
+    TRY_CAST(usage_id AS INT),
+    TRY_CAST(customer_id AS INT),
+    TRY_CAST(month AS DATETIME),
+    [plan],
+    segment,
+    region,
+    TRY_CAST(logins AS INT),
+    TRY_CAST(api_calls AS INT),
+    features_used,
+    TRY_CAST(n_features_used AS INT),
+    TRY_CAST(data_exported_gb AS DECIMAL(10,2)),
+    TRY_CAST(errors AS INT),
+    TRY_CAST(error_rate_pct AS DECIMAL(5,2)),
+    TRY_CAST(uptime_pct AS DECIMAL(5,2)),
+    TRY_CAST(health_score AS DECIMAL(5,2))
+FROM raw_product_usage
+WHERE TRY_CAST(usage_id AS INT) IS NOT NULL;
+
+INSERT INTO sales_pipeline
+SELECT
+    TRY_CAST(opportunity_id AS INT),
+    company_name,
+    region,
+    industry,
+    segment,
+    [plan],
+    TRY_CAST(estimated_mrr AS DECIMAL(10,2)),
+    stage,
+    channel,
+    TRY_CAST(owner_id AS INT),
+    TRY_CAST(created_date AS DATETIME),
+    TRY_CAST(expected_close_date AS DATETIME),
+    TRY_CAST(days_in_pipeline AS INT),
+    loss_reason,
+    TRY_CAST(converted_customer_id AS INT)
+FROM raw_sales_pipeline
+WHERE TRY_CAST(opportunity_id AS INT) IS NOT NULL;
+
+INSERT INTO subscriptions
+SELECT
+    TRY_CAST(subscription_id AS INT),
+    TRY_CAST(customer_id AS INT),
+    [plan],
+    event_type,
+    TRY_CAST(mrr AS DECIMAL(10,2)),
+    TRY_CAST(start_date AS DATETIME),
+    TRY_CAST(end_date AS DATETIME),
+    CASE 
+        WHEN LOWER(is_churned) = 'true' THEN 1
+        WHEN LOWER(is_churned) = 'false' THEN 0
+        WHEN is_churned = '1' THEN 1
+        WHEN is_churned = '0' THEN 0
+        ELSE NULL
+    END
+FROM raw_subscriptions
+WHERE TRY_CAST(subscription_id AS INT) IS NOT NULL;
+
+INSERT INTO support_tickets
+SELECT
+    TRY_CAST(ticket_id AS INT),
+    TRY_CAST(customer_id AS INT),
+    [plan],
+    region,
+    category,
+    priority,
+    channel,
+    status,
+    TRY_CAST(created_at AS DATETIME),
+    TRY_CAST(resolved_at AS DATETIME),
+    TRY_CAST(resolution_hours AS DECIMAL(10,2)),
+    TRY_CAST(csat_score AS DECIMAL(5,2)),
+    TRY_CAST(agent_id AS INT)
+FROM raw_support_tickets
+WHERE TRY_CAST(ticket_id AS INT) IS NOT NULL;
+
+/* =========================================
+   Checking Clean Tables After Insertion
+========================================= */
+
+SELECT *
+FROM customers;
+
+SELECT *
+FROM monthly_revenue;
+
+SELECT *
+FROM product_usage;
+
+SELECT *
+FROM sales_pipeline;
+
+SELECT *
+FROM subscriptions;
+
+SELECT *
+FROM support_tickets;
+
+/* =========================================
+   Analysis
+========================================= */
+
+/* --- monthly revenue analysis --- */
+
+CREATE VIEW customer_summary AS
+SELECT 
+    customer_id,
+    MIN(month) AS first_month,
+    MAX(month) AS last_month,
+    DATEDIFF(month, MIN(month), MAX(month)) + 1 AS lifetime_months,
+    SUM(mrr) / (DATEDIFF(month, MIN(month), MAX(month)) + 1) AS avg_monthly_mrr,
+    CASE 
+        WHEN MAX(month) < '2024-12-01' THEN 'Yes'
+        ELSE 'No'
+    END AS churned
+FROM monthly_revenue
+GROUP BY customer_id;
+
+/* --- question 1: what are the customer lifetime values --- */
+
+SELECT 
+  AVG(avg_monthly_mrr * lifetime_months) AS avg_ltv
+FROM customer_summary;
+
+SELECT
+  churned,
+  AVG(avg_monthly_mrr * lifetime_months) AS avg_ltv
+FROM customer_summary
+GROUP BY churned;
+
+/* --- question 2: customers with highest and lowest lifetime value --- */
+
+SELECT TOP 20
+    c.customer_id,
+    c.company_name,
+    cs.avg_monthly_mrr,
+    cs.avg_monthly_mrr * cs.lifetime_months AS lifetime_value,
+    cs.lifetime_months,
+    churned
+FROM customer_summary cs
+JOIN customers c ON cs.customer_id = c.customer_id
+ORDER BY lifetime_value DESC;
+
+SELECT TOP 20
+    c.customer_id,
+    c.company_name,
+    cs.avg_monthly_mrr,
+    cs.avg_monthly_mrr * cs.lifetime_months AS lifetime_value,
+    cs.lifetime_months,
+    churned
+FROM customer_summary cs
+JOIN customers c ON cs.customer_id = c.customer_id
+WHERE lifetime_months > 12
+ORDER BY lifetime_value ASC;
+
+/* --- question 3: which customers to prioritize getting back --- */
+
+SELECT
+    c.customer_id,
+    c.company_name,
+    cs.avg_monthly_mrr,
+    cs.lifetime_months,
+    cs.avg_monthly_mrr * cs.lifetime_months AS lifetime_value,
+    churned
+FROM customer_summary cs
+JOIN customers c ON cs.customer_id = c.customer_id
+WHERE cs.churned = 'Yes'
+ORDER BY lifetime_value DESC;
+
+/* --- customer analysis --- */
+
+/* --- question 4: what is the revenue volume by segment and region --- */
+
+SELECT 
+    c.segment,
+    c.region,
+    SUM(m.mrr) AS total_mrr_2023
+FROM customers c
+JOIN monthly_revenue m ON c.customer_id = m.customer_id
+WHERE m.month >= '2023-01-01' AND m.month <= '2023-12-31'
+GROUP BY c.segment, c.region
+ORDER BY total_mrr_2023 DESC;
+
+/* --- question 5: what is the customer lifetime value by segment and region --- */
+
+SELECT 
+    c.segment,
+    c.region,
+    AVG(m.mrr) AS avg_mrr_2023
+FROM customers c
+JOIN monthly_revenue m 
+  ON c.customer_id = m.customer_id
+WHERE m.month BETWEEN '2023-01-01' AND '2023-12-31'
+GROUP BY c.segment, c.region
+ORDER BY avg_mrr_2023 DESC;
+
+/* --- question 6: what is the current state of revenue as of December 2023 --- */
+
+SELECT 
+    c.segment,
+    c.region,
+    SUM(m.mrr) AS dec_2023_mrr
+FROM customers c
+JOIN monthly_revenue m 
+  ON c.customer_id = m.customer_id
+WHERE m.month = '2023-12-01'
+GROUP BY c.segment, c.region
+ORDER BY dec_2023_mrr DESC;
+
+/* --- product usage analysis --- */
+
+CREATE VIEW expanded_features AS
+SELECT 
+    customer_id,
+    month,
+    value AS feature
+FROM product_usage
+CROSS APPLY STRING_SPLIT(features_used, '|');
+
+/* --- question 7: how often is each feature used across all events --- */
+
+SELECT 
+    feature,
+    COUNT(*) AS usage_count
+FROM expanded_features
+GROUP BY feature
+ORDER BY usage_count DESC;
+
+/* --- question 8: how many unique customers use this feature at least once --- */
+
+SELECT 
+    feature,
+    COUNT(DISTINCT customer_id) AS customers_using_feature
+FROM expanded_features
+GROUP BY feature
+ORDER BY customers_using_feature DESC;
+
+/* --- question 9: avg mrr by feature --- */
+
+SELECT 
+    f.feature,
+    AVG(r.mrr) AS avg_mrr
+FROM expanded_features f
+JOIN monthly_revenue r
+    ON f.customer_id = r.customer_id
+    AND f.month = r.month
+GROUP BY f.feature
+ORDER BY avg_mrr DESC;
+
+/* --- sales pipeline analysis --- */
+
+/* --- question 10: what is the average days in pipeline by industry --- */
+
+SELECT
+    industry,
+    avg(days_in_pipeline) AS avg_days_in_pipeline
+FROM sales_pipeline
+GROUP BY industry
+ORDER BY avg_days_in_pipeline DESC;
+
+/* --- question 11: where do deals get stuck in the pipeline --- */
+
+SELECT 
+    stage,
+    COUNT(*) * 1.0 / (SELECT COUNT(*) FROM sales_pipeline)*100 AS stage_share
+FROM sales_pipeline
+GROUP BY stage
+ORDER BY stage_share DESC;
+
+/* --- question 12: win rate --- */
+
+SELECT 
+    AVG(CASE 
+            WHEN stage = 'Closed Won' THEN 1.0 
+            ELSE 0 
+        END) * 100 AS win_rate
+FROM sales_pipeline;
+
+/* --- subscription analysis --- */
+
+/* --- question 13: what is the average subscription length by months by plan --- */
+
+SELECT 
+    [plan],
+    AVG(active_months) AS avg_subscription_months
+FROM (
+    SELECT 
+        customer_id,
+        [plan],
+        COUNT(*) AS active_months
+    FROM subscriptions
+    GROUP BY customer_id, [plan]
+) t
+GROUP BY [plan];
+
+/* --- question 14: what is the churn rate by plan --- */
+
+SELECT 
+    [plan],
+    AVG(CASE 
+            WHEN is_churned = 1 THEN 1.0 
+            ELSE 0 
+        END) * 100 AS churn_rate_pct
+FROM subscriptions
+GROUP BY [plan];
+
+/* --- question 15: how many upgrades have occurred --- */
+
+SELECT 
+    COUNT(*) AS num_upgrades
+FROM subscriptions
+WHERE event_type = 'Upgrade';
+
+/* --- support tickets analysis --- */
+
+/* --- question 16: what is the average resolution time by priority and category --- */
+
+SELECT 
+    priority,
+    category,
+    AVG(resolution_hours) AS avg_resolution_hours
+FROM support_tickets
+GROUP BY priority, category
+ORDER BY avg_resolution_hours DESC;
+
+/* --- question 17: what is the distribution of support tickets by category/channel --- */
+
+SELECT 
+    category,
+    COUNT(*) AS ticket_count
+FROM support_tickets
+GROUP BY category
+ORDER BY ticket_count DESC;
+
+SELECT 
+    channel,
+    COUNT(*) AS ticket_count
+FROM support_tickets
+GROUP BY channel
+ORDER BY ticket_count DESC;
+
+/* --- question 18: what is the average csat score by channel --- */
+
+SELECT 
+    channel,
+    AVG(csat_score) AS avg_csat_score
+FROM support_tickets
+GROUP BY channel
+ORDER BY avg_csat_score DESC;
+
+/* --- question 19: what is the distribution of support tickets by plan --- */
+
+SELECT 
+    [plan],
+    COUNT(*) AS ticket_count
+FROM support_tickets
+GROUP BY [plan]
+ORDER BY ticket_count DESC;
+
+/* --- question 20: what is the average resolution time by plan --- */
+
+SELECT 
+    [plan],
+    AVG(resolution_hours) AS avg_resolution_hours
+FROM support_tickets
+GROUP BY [plan];
+
+/* =========================================
+   End of Analysis
+========================================= */

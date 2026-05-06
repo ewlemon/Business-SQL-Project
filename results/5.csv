@@ -1,0 +1,16 @@
+segment,region,avg_mrr_2023
+Enterprise,Europe,3629.455705
+Enterprise,Middle East & Africa,3362.607204
+Enterprise,North America,3278.986032
+Enterprise,Asia-Pacific,3172.700604
+Enterprise,Latin America,2304.160059
+Mid-Market,Middle East & Africa,1906.840853
+Mid-Market,Europe,1893.754248
+Mid-Market,Asia-Pacific,1798.985812
+Mid-Market,Latin America,1779.910922
+Mid-Market,North America,1733.627706
+SMB,Latin America,1001.642476
+SMB,Asia-Pacific,992.760020
+SMB,North America,942.330627
+SMB,Europe,909.111626
+SMB,Middle East & Africa,307.053064

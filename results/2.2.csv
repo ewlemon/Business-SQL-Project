@@ -1,0 +1,21 @@
+customer_id,company_name,avg_monthly_mrr,lifetime_value,lifetime_months,churned
+1152,Smith and Sons,49.910000,648.830000,13,No
+2321,"Obrien, Farmer and Martin",49.222142,689.109988,14,No
+468,"Gutierrez, Lee and Dyer",54.115384,703.499992,13,No
+1735,Higgins and Sons,51.001428,714.019992,14,Yes
+1186,"Washington, Lopez and Bowman",51.479285,720.709990,14,Yes
+1171,Mclaughlin-Flores,48.838000,732.570000,15,No
+691,Coffey-Leach,57.577692,748.509996,13,No
+820,Owens-Holmes,53.630000,750.820000,14,Yes
+1377,"Terry, Cannon and Jones",59.792307,777.299991,13,No
+741,"Elliott, Gardner and Gonzalez",60.480000,786.240000,13,No
+2043,Brown-Coleman,61.498461,799.479993,13,Yes
+551,Clark-Gomez,52.971875,847.550000,16,No
+712,Brandt-Peck,62.178571,870.499994,14,No
+1267,"Raymond, Morgan and Flores",68.568461,891.389993,13,No
+414,Banks PLC,52.958235,900.289995,17,No
+1805,"Walter, Sanford and Butler",54.661176,929.239992,17,Yes
+1224,Gray-Morales,66.642857,932.999998,14,No
+2137,"Campbell, Kemp and Smith",58.658125,938.530000,16,No
+1095,"Grant, Burns and Reed",67.177857,940.489998,14,No
+1295,Francis Ltd,58.851875,941.630000,16,No
