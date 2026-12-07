@@ -1,6 +1,6 @@
 # SQL Business Analysis Project
 
-A full-stack SQL analysis of a SaaS business dataset covering revenue, customers, product usage, sales pipeline, subscriptions, and support tickets. Raw CSV data was staged, cleaned, and type-cast into normalized tables in SQL Server before analysis.
+A full-stack SQL analysis of a SaaS business dataset covering revenue, customers, product usage, sales pipeline, subscriptions, and support tickets. Staged, cleaned, and type-cast raw CSV data into normalized tables in SQL Server before analysis.
 
 ## Database Schema
 
